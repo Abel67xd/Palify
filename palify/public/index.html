@@ -1,0 +1,72 @@
+<!doctype html><html lang="es" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Palify: videos con tu asistente de IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;900&display=swap"><link rel="stylesheet" href="/style.css"></head><body>
+<header><a class="logo" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Palify</a>
+<nav><a href="#estilos">Estilos</a><a href="https://claude.ai/new" target="_blank" rel="noopener">Abrir Claude</a><button type="button" id="ui-lang"></button><button id="theme" aria-label="Cambiar tema claro u oscuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18zM12 3a9 9 0 010 18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 000 18z"/></svg></button></nav></header>
+<main>
+<section class="hero">
+<div class="fan" aria-hidden="true"><video src="/demos/lowpoly.mp4" poster="/demos/lowpoly.jpg" title="Low poly" autoplay muted loop playsinline preload="auto"></video><video src="/demos/pixel.mp4" poster="/demos/pixel.jpg" title="Pixel" autoplay muted loop playsinline preload="auto"></video><video src="/demos/chalk.mp4" poster="/demos/chalk.jpg" title="Pizarrón" autoplay muted loop playsinline preload="auto"></video></div>
+<h1>Crea videos virales con IA<span>para <b id="word">TikTok</b></span></h1>
+<p>Escribe un tema, elige un estilo y genera videos para TikTok, Instagram Reels, YouTube Shorts y YouTube con un asistente de IA compatible.</p></section>
+<section class="composer" aria-label="Crear video">
+<div class="tabs"><button class="tab on" data-tab="topic">Tema</button><button class="tab" data-tab="ref">Al estilo de otros, con el tuyo</button></div>
+  <textarea id="topic" rows="2" maxlength="15000" placeholder="¿De qué trata tu video?" aria-describedby="topic-count"></textarea>
+  <p id="topic-count">0 / 15,000 characters</p>
+  <div id="refbox" hidden>
+    <label>Video de tu computadora<input id="ref" type="file" accept="video/*"></label>
+    <div id="help" hidden>
+      <video id="preview" controls muted playsinline></video>
+      <p><b>Cómo adjuntarlo en tu asistente (ejemplo con Claude):</b></p>
+      <ol><li>Pulsa abajo «Copiar instrucciones» y pégalas en Claude.</li>
+      <li>En Claude, pulsa <b>+</b> y elige subir archivos.</li>
+      <li>En la ventana que se abre, escribe este nombre en el buscador y ábrelo: <b id="fname"></b></li>
+      <li>Si no lo encuentras, presiona <b>Windows + E</b>, entra a «Este equipo» y búscalo ahí (en Mac, usa Finder).</li>
+      <li>Si Claude no acepta el video, descarga las capturas y adjunta esa imagen.</li></ol>
+      <button id="frames" class="ghost">🖼 Descargar capturas del video</button>
+    </div>
+    <textarea id="fixes" rows="4" maxlength="1500" placeholder="Tus correcciones: tema, tono, colores, personajes, qué cambiar..."></textarea>
+  </div>
+<div class="chips">
+<div class="modes"><button id="m-normal" class="on">Modo normal</button><button id="m-skills">Modo skills</button></div>
+<fieldset id="formats"><legend>Formato</legend></fieldset><label class="chip">Duración del video (segundos, 5–1800) <input id="dur" type="number" min="5" max="1800" step="1"></label>
+<button id="skills" class="primary">Copiar instrucciones</button></div>
+<p>Duración máxima: 30 minutos. La descarga se graba en tiempo real.</p>
+<p id="durmsg" role="alert"></p>
+<p id="status" role="status"></p>
+<textarea id="prompt" rows="8" readonly hidden></textarea>
+</section>
+<div id="skillHelp" hidden>
+<div id="eleven" class="notice"><p>For a better voice experience, we recommend using ElevenLabs. Would you like to add it?</p><button id="el-yes">Yes</button> <button id="el-no">No</button></div>
+<div id="elsetup" hidden class="notice"><p><b>Connect ElevenLabs to the AI assistant that generates your video</b></p>
+<p>ElevenLabs usually gives more natural narration than the browser voice.</p>
+<ol><li>In Claude, ElevenLabs must be available through a supported integration or tool, such as a connector or an MCP server. Other assistants have their own integrations.</li><li>Configure your API key only in that integration’s settings or an environment variable. Never paste it into chat, scripts or shared files. Limit its permissions and revoke it if exposed.</li><li>Entering a key into Palify does not connect ElevenLabs to Claude.</li><li>Once connected, Claude can call the tool to turn each scene’s narration into audio.</li><li>Palify does not receive that audio. The assistant adds it to the MP4 it delivers to you.</li><li>To keep it in sync, the assistant should measure each audio clip and set the scene length to match. Play the MP4 to check it.</li></ol>
+<p>Have you completed the ElevenLabs connection?</p><button id="el-done">Yes, I’ve connected it.</button> <button id="el-how">No, show me the instructions.</button> <button id="el-skip">Skip ElevenLabs</button><p id="el-msg" role="status"></p></div>
+<details id="skillinfo"><summary>Skills Mode Instructions</summary>
+<p>Your AI assistant may need internet access to read Skills documentation, retrieve permitted dependencies, access official documentation, use external services, retrieve visual assets and reach supported APIs and integrations. Without it, some Skills fail.</p>
+<p><b>Claude Code</b></p><ol><li>Open the project in Claude Code.</li><li>Check whether network access is enabled.</li><li>Review network permissions and environment settings.</li><li>Enable required outbound internet access through supported settings. If your organization controls them, ask your administrator.</li><li>Approve legitimate network requests when prompted.</li><li>Test access to the required documentation.</li><li>Return to Palify and retry the Skills workflow.</li></ol><p>Other AI assistants may have different configuration procedures. Don’t bypass or disable security restrictions.</p></details></div>
+<div class="extras">
+<details id="quick"><summary>Video rápido dentro de Palify</summary>
+<p>Copia las instrucciones, envíalas a tu asistente de IA y pega aquí la respuesta.</p>
+<button id="copy">Copiar instrucciones (video rápido)</button>
+<textarea id="answer" rows="4" placeholder="Pega aquí la respuesta del asistente" aria-label="Respuesta del asistente"></textarea>
+<button id="build" class="primary">Crear video</button></details>
+<div id="auto" hidden><label>Modelo<select id="model"></select></label> <button id="go" class="primary">Generar video automático</button></div>
+<button id="demo">Ver ejemplo</button><button id="skillsdemo" hidden>Watch Palify Skills Demo</button><video id="demovideo" src="/demo-skills.mp4" controls playsinline preload="none" hidden></video></div>
+<section id="result" hidden>
+  <h2 id="title"></h2><p id="desc"></p>
+  <div class="row"><button id="tr">Traducir al español</button><button id="orig" hidden>Ver original</button></div>
+  <p id="trmsg" role="status"></p>
+  <div id="trbox" hidden><textarea id="trans" rows="4" aria-label="Traducción" placeholder="Pega aquí la traducción de tu asistente"></textarea><button id="apply">Usar traducción</button></div>
+  <canvas id="stage" width="720" height="1280"></canvas>
+  <div class="row"><label>Voz<select id="voice"></select></label><button id="play" class="primary">Reproducir con voz</button><button id="save">Descargar (sin voz)</button></div>
+</section>
+<section id="estilos">
+<div id="normalStyles"><p class="notice">Normal Mode uses predefined templates and a simplified creation workflow. Customization options are limited compared with Skills Mode.</p><h2>Elige un estilo para empezar</h2><div id="styles" class="styles"></div></div>
+<div id="skillStyles" hidden><div id="cats"><h2>Elige un estilo de animación (<span id="count"></span> skills)</h2><div id="groups" class="styles"></div></div>
+<div id="inside" hidden><button id="back">Volver a estilos</button><h2 id="catname"></h2>
+<input id="search" type="search" placeholder="Buscar en este estilo" aria-label="Buscar skill">
+<div id="catalog" class="styles"></div>
+<p id="none" hidden>Ninguna skill coincide. Prueba otra palabra o elige «Todas».</p>
+<button id="more"></button>
+<div class="bar" hidden><p id="chosen" role="status"></p><button id="barcopy" class="primary">Copiar instrucciones</button></div></div></div>
+</section>
+</main><footer>Palify. Videos con un asistente de IA compatible. <a href="/previews/CREDITOS.md">Créditos de imágenes</a></footer><script src="/i18n.js"></script><script src="/skills.js"></script><script src="/app.js"></script></body></html>
